@@ -72,9 +72,8 @@ def btn_wa(wa, cls="btn btn-wa", texto="WhatsApp"):
 
 def header(c):
     L = c.L
-    items = [("servicios/", "Servicios"), ("zonas/", "Zonas"), ("precios/", "Precios"),
-             ("opiniones/", "Opiniones"), ("comunidades-y-empresas/", "Comunidades y empresas"),
-             ("guias/", "Guías"), ("sobre-nosotros/", "Sobre nosotros"), ("contacto/", "Contacto")]
+    items = [("#urgencias", "Urgencias 24 h"), ("servicios/", "Servicios"), ("comunidades-y-empresas/", "Empresas y comunidades"),
+             ("precios/", "Precios y garantía"), ("zonas/", "Zonas"), ("contacto/", "Contacto")]
     lis = "".join(f'<li><a href="{L(h)}">{t}</a></li>' for h, t in items)
     return f'''<a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
@@ -119,14 +118,15 @@ Email: <a href="mailto:{EMAIL}">{EMAIL}</a></address>
 <li><button type="button" class="enlace-boton" data-cookies="config">Configurar cookies</button></li>
 </ul></nav>
 </div>
-<p class="contenedor pie__legal">© 2026 Hartes Rohr Servicios SL. Fontanería, electricidad, calefacción y aire acondicionado 24 h en Madrid.</p>
+<p class="contenedor pie__legal">2026 © HARTES ROHR SERVICIOS SL · Fontanería, electricidad y aire acondicionado 24 h en Madrid y Comunidad de Madrid.</p>
 </footer>
-<div class="barra-movil">{btn_llamar("btn btn-llamar")}{btn_wa(wa, "btn btn-wa")}</div>
+<div class="barra-movil">{btn_llamar("btn btn-llamar")}<a class="btn btn-aviso" href="{L("contacto/")}#formulario" data-evento="formulario">Solicitar aviso</a></div>
 <div id="aviso-cookies" class="cookies" role="region" aria-label="Aviso de cookies" hidden>
 <p>Usamos cookies de analítica solo si nos das permiso, para saber qué páginas ayudan más. <a href="{L("politica-de-cookies/")}">Más información</a>.</p>
 <div class="cookies__botones"><button type="button" class="btn btn-claro" data-cookies="no">Rechazar</button><button type="button" class="btn btn-claro" data-cookies="si">Aceptar</button></div>
 </div>
-<script src="{L("js/cookies.js")}" defer></script>'''
+<script src="{L("js/cookies.js")}" defer></script>
+<script src="{L("js/main.js")}" defer></script>'''
 
 
 # ---------------- Schema ----------------
@@ -146,7 +146,7 @@ def local_business():
     return {
         "@type": ["Plumber", "Electrician", "HVACBusiness"], "@id": SITE + "#negocio",
         "name": "Hartes Rohr", "legalName": "Hartes Rohr Servicios SL", "taxID": "B19923119",
-        "description": "Fontaneros y electricistas 24 h en Madrid. Fontanería, desatascos, electricidad, calefacción y aire acondicionado con llegada en unos 30 minutos a urgencias en el sureste de Madrid.",
+        "description": "Fontaneros y electricistas 24 h en Madrid y la Comunidad de Madrid. Fontanería, desatascos, electricidad, boletines, calefacción y aire acondicionado para particulares, comunidades y empresas, con llegada en unos 30 minutos a urgencias en el sureste de Madrid.",
         "slogan": COLETILLA, "url": SITE, "telephone": "+34912802516", "email": EMAIL,
         "image": SITE + "img/og.jpg", "logo": SITE + "favicon.svg", "priceRange": "€€",
         "address": {"@type": "PostalAddress", "streetAddress": "Avda. de Santa Eugenia, 52",
@@ -158,7 +158,7 @@ def local_business():
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
                                        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
                                        "opens": "00:00", "closes": "23:59"}],
-        "areaServed": [{"@type": "Place", "name": ZONAS_NOMBRE[z] + (", Madrid" if z not in ("rivas-vaciamadrid", "coslada", "san-fernando-de-henares", "arganda-del-rey", "getafe") else "")} for z in ZONAS_ORDEN] + [{"@type": "City", "name": "Madrid"}],
+        "areaServed": [{"@type": "Place", "name": ZONAS_NOMBRE[z] + (", Madrid" if z not in ("rivas-vaciamadrid", "coslada", "san-fernando-de-henares", "arganda-del-rey", "getafe") else "")} for z in ZONAS_ORDEN] + [{"@type": "City", "name": "Madrid"}, {"@type": "AdministrativeArea", "name": "Comunidad de Madrid"}],
         "sameAs": [GMB],
         "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "81", "bestRating": "5", "worstRating": "1"},
         "parentOrganization": {"@id": SITE + "#organizacion"},
@@ -310,8 +310,8 @@ def page(c, *, title, desc, h1, body, crumbs=None, schema_extra=None, wa="Hola, 
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{L("favicon.svg")}" type="image/svg+xml">
 <link rel="manifest" href="{L("site.webmanifest")}">
-<meta name="theme-color" content="#f5f1eb">
-<link rel="preload" href="{L("fonts/fraunces-latin.woff2")}" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#f6f6f3">
+<link rel="preload" href="{L("fonts/space-grotesk-latin.woff2")}" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Hartes Rohr">

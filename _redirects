@@ -1,9 +1,3 @@
 # Hartes Rohr · Netlify y Cloudflare Pages
-/fontaneria            /servicios/fontanero-urgente-madrid/                    301
-/fontaneria/           /servicios/fontanero-urgente-madrid/                    301
-/electricidad          /servicios/electricista-urgente-madrid/                 301
-/electricidad/         /servicios/electricista-urgente-madrid/                 301
-/aire-acondicionado    /servicios/instalacion-aire-acondicionado-madrid/       301
-/aire-acondicionado/   /servicios/instalacion-aire-acondicionado-madrid/       301
 /contacto              /contacto/                                              301
 /_generador/*  /404.html  404!

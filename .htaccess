@@ -16,10 +16,7 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^(.*)$ https://hartesrohr.com/$1 [R=301,L]
 
-# Redirecciones de la web antigua (WordPress)
-RewriteRule ^fontaneria/?$ /servicios/fontanero-urgente-madrid/ [R=301,L]
-RewriteRule ^electricidad/?$ /servicios/electricista-urgente-madrid/ [R=301,L]
-RewriteRule ^aire-acondicionado/?$ /servicios/instalacion-aire-acondicionado-madrid/ [R=301,L]
+# Redirecciones de la web antigua (WordPress). /fontaneria/, /electricidad/ y /aire-acondicionado/ ya existen como páginas.
 RewriteRule ^contacto$ /contacto/ [R=301,L]
 </IfModule>
 

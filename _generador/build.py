@@ -84,30 +84,30 @@ def mapa_svg(destacada=None):
     bx, by = xy(*GEO)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">',
            f'<title id="t">Mapa esquemático de cobertura de Hartes Rohr{(" en " + ZONAS[destacada]["nombre"]) if destacada else ""} desde Santa Eugenia</title>',
-           f'<rect width="{W}" height="{H}" fill="#ebe4d9"/>',
-           f'<circle cx="{bx}" cy="{by}" r="120" fill="#a8442a" fill-opacity=".07" stroke="#a8442a" stroke-opacity=".35" stroke-dasharray="6 6"/>',
-           f'<circle cx="{bx}" cy="{by}" r="260" fill="none" stroke="#1e1c19" stroke-opacity=".25" stroke-dasharray="6 6"/>',
-           f'<text x="{bx + 6}" y="{by - 124}" font-size="20" fill="#7c311f" font-family="system-ui,sans-serif">~15 min</text>',
-           f'<text x="{bx + 6}" y="{by - 264}" font-size="20" fill="#1e1c19" font-family="system-ui,sans-serif">~30 min</text>']
+           f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+           f'<circle cx="{bx}" cy="{by}" r="120" fill="#c84b24" fill-opacity=".07" stroke="#c84b24" stroke-opacity=".35" stroke-dasharray="6 6"/>',
+           f'<circle cx="{bx}" cy="{by}" r="260" fill="none" stroke="#14181b" stroke-opacity=".25" stroke-dasharray="6 6"/>',
+           f'<text x="{bx + 6}" y="{by - 124}" font-size="20" fill="#a93d1c" font-family="system-ui,sans-serif">~15 min</text>',
+           f'<text x="{bx + 6}" y="{by - 264}" font-size="20" fill="#14181b" font-family="system-ui,sans-serif">~30 min</text>']
     # Madrid centro como referencia
     mx, my = xy(40.4168, -3.7038)
-    out.append(f'<circle cx="{mx}" cy="{my}" r="5" fill="#5a544c"/><text x="{mx + 8}" y="{my + 4}" font-size="20" fill="#3d3833" font-family="system-ui,sans-serif">Centro de Madrid (Sol)</text>')
+    out.append(f'<circle cx="{mx}" cy="{my}" r="5" fill="#4a5258"/><text x="{mx + 8}" y="{my + 4}" font-size="20" fill="#14181b" font-family="system-ui,sans-serif">Centro de Madrid (Sol)</text>')
     for z in ZONAS_ORDEN:
         lat, lon = ZONAS[z]["geo"]
         x, y = xy(lat, lon)
         on = (z == destacada)
         if on:
-            out.append(f'<line x1="{bx}" y1="{by}" x2="{x}" y2="{y}" stroke="#a8442a" stroke-width="3" stroke-dasharray="8 5"/>')
+            out.append(f'<line x1="{bx}" y1="{by}" x2="{x}" y2="{y}" stroke="#c84b24" stroke-width="3" stroke-dasharray="8 5"/>')
         r = 9 if on else 6
-        fill = "#a8442a" if on else "#1e1c19"
+        fill = "#c84b24" if on else "#14181b"
         out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}"/>')
         dy = -10 if z in ("valdebernardo", "vicalvaro", "coslada") else 18
         anchor = "end" if z in ("valdebernardo", "puente-de-vallecas") else "start"
         dx = -10 if anchor == "end" else 10
         if z == "santa-eugenia":
             continue
-        out.append(f'<text x="{x + dx}" y="{y + dy}" font-size="{24 if on else 19}" font-weight="{700 if on else 400}" text-anchor="{anchor}" fill="#1e1c19" font-family="system-ui,sans-serif">{ZONAS[z]["nombre"]}</text>')
-    out.append(f'<circle cx="{bx}" cy="{by}" r="11" fill="#a8442a" stroke="#fff" stroke-width="3"/><text x="{bx + 14}" y="{by + 26}" font-size="21" font-weight="700" fill="#7c311f" font-family="system-ui,sans-serif">Base: Santa Eugenia</text>')
+        out.append(f'<text x="{x + dx}" y="{y + dy}" font-size="{24 if on else 19}" font-weight="{700 if on else 400}" text-anchor="{anchor}" fill="#14181b" font-family="system-ui,sans-serif">{ZONAS[z]["nombre"]}</text>')
+    out.append(f'<circle cx="{bx}" cy="{by}" r="11" fill="#c84b24" stroke="#fff" stroke-width="3"/><text x="{bx + 14}" y="{by + 26}" font-size="21" font-weight="700" fill="#a93d1c" font-family="system-ui,sans-serif">Base: Santa Eugenia</text>')
     out.append('</svg>')
     return "\n".join(out)
 
@@ -204,41 +204,37 @@ emit(c, page(c, title="Servicios de fontanería, electricidad y clima 24 h", des
     hero_extra=confianza() + botones("Hola, necesito un fontanero o electricista"), body=body, wa="Hola, necesito un fontanero o electricista"), "0.9")
 
 # ====================== INICIO ======================
+import c_home
 c = Ctx("")
 wa_home = "Hola, necesito un fontanero o electricista urgente en Madrid"
-cortos_home = {s: re.split(r"(?<=\.) ", SERVICIOS[s]["lead"])[0] for s in SERV_ORDEN}
-faq_home = [("¿Atendéis urgencias las 24 horas?", "Sí. Atendemos urgencias de fontanería, electricidad, calefacción y aire acondicionado las 24 horas, los 365 días del año, en el 912 80 25 16 y por WhatsApp en el 679 18 56 33."),
-            ("¿Cuánto tardáis en llegar?", "En el sureste de Madrid (Vallecas, Moratalaz, Vicálvaro, Rivas, Coslada y alrededores) llegamos a las urgencias en unos 30 minutos. A Santa Eugenia, en 5 a 10 minutos."),
-            ("¿Me dais el precio antes de empezar?", "Sí. Revisamos la avería, te explicamos qué hay que hacer y te damos el precio. Solo empezamos si das el visto bueno."),
-            ("¿Qué significa Hartes Rohr?", "«Rohr» significa «tubería» en alemán. Por eso nuestro nombre siempre va acompañado de lo que hacemos: fontaneros y electricistas 24 h en Madrid."),
-            ("¿Trabajáis para comunidades de vecinos y empresas?", "Sí. Atendemos averías en zonas comunes, bajantes, garajes y locales, y ofrecemos mantenimiento para administradores de fincas, comercios y oficinas."),
-            ("¿Dónde estáis?", "En la Avenida de Santa Eugenia, 52, 28031 Madrid, en el distrito de Villa de Vallecas.")]
-body = []
-body.append(seccion("servicios", "Fugas, apagones, radiadores fríos o un split que gotea",
-    "Somos fontaneros y electricistas, y además trabajamos calefacción y aire acondicionado. Eso significa que una misma empresa resuelve una fuga, un apagón, un radiador frío o un split que gotea. Atendemos urgencias 24 horas y también trabajos programados, como instalaciones, boletines eléctricos y reformas de baño y cocina.",
-    tarjetas_servicios(c, SERV_ORDEN, cortos_home)))
-body.append(seccion("zonas", "Sureste de Madrid: llegamos en unos 30 minutos",
-    "Estamos en Santa Eugenia, en Villa de Vallecas, y trabajamos sobre todo en el sureste de Madrid: los dos distritos de Vallecas, Moratalaz, Vicálvaro y Valdebernardo, y los municipios de Rivas-Vaciamadrid, Coslada, San Fernando de Henares, Arganda del Rey y Getafe. A la mayoría llegamos en menos de 30 minutos.",
-    lista_zonas(c) + f'<figure class="mapa"><img src="{c.L("img/mapa-cobertura.svg")}" width="760" height="440" alt="Mapa esquemático de la zona de cobertura de Hartes Rohr en el sureste de Madrid" loading="lazy" decoding="async"></figure>'))
-pasos_home = [("Llamas o escribes", "Nos cuentas qué pasa. Si puedes, mándanos una foto por WhatsApp."),
-              ("Te damos hora", "Te decimos cuándo llegamos: en el sureste, unos 30 minutos en urgencias."),
-              ("Precio antes de empezar", "Revisamos la avería y te damos el precio. Tú decides."),
-              ("Lo dejamos funcionando", "Reparamos, probamos, limpiamos y te damos factura.")]
-body.append(seccion("como-trabajamos", "Precio antes de tocar nada",
-    "Nuestro método es sencillo: respondemos rápido, te decimos cuándo llegamos, te damos el precio antes de tocar nada y no empezamos sin tu permiso. Al acabar probamos que todo funciona y dejamos la zona limpia. Es lo que más repiten nuestros clientes en las reseñas de Google.",
-    '<ol class="pasos">' + "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in pasos_home) + "</ol>"))
-body.append(seccion("resenas", "Reseñas verificadas de Google",
-    f"Tenemos una valoración de {RATING_HTML}. No inventamos ni editamos opiniones: mostramos reseñas reales copiadas de nuestra ficha de Google, donde puedes leerlas todas, también las negativas, junto con nuestras respuestas. Abrimos en julio de 2024 y cada trabajo cuenta.",
-    resenas(6)))
-body.append(faqs_html(faq_home, "Preguntas frecuentes",
-    "Estas son las preguntas que más nos hacen antes de llamarnos por primera vez. Si la tuya no está aquí, llámanos al 912 80 25 16 o escríbenos por WhatsApp al 679 18 56 33 y te respondemos al momento, a cualquier hora."))
-body.append(cta(c, wa_home))
-emit(c, page(c, title="Fontanero y electricista 24 h en Madrid | Hartes Rohr",
-    desc="Fontaneros y electricistas 24 h en Madrid. Urgencias, desatascos, calefacción y aire acondicionado. Llegada en unos 30 min al sureste. Tel. 912 80 25 16.",
-    h1="Fontaneros y electricistas 24 h en Madrid",
-    hero_lead="Hartes Rohr es una empresa de fontanería, electricidad, calefacción y aire acondicionado con base en Santa Eugenia, Villa de Vallecas. Atendemos urgencias las 24 horas, los 365 días, y llegamos en unos 30 minutos al sureste de Madrid. Te damos el precio antes de empezar.",
-    hero_extra=confianza() + botones(wa_home), body="\n".join(body), crumbs=[("Inicio", "")], wa=wa_home,
-    schema_extra=[faq_schema(faq_home)]), "1.0")
+emit(c, page(c, title="Fontanería, electricidad y aire 24 h en Madrid",
+    desc="Fontanería, electricidad y aire acondicionado 24 h en Madrid. Llegada en unos 30 min en el sureste y precio cerrado antes de empezar. Tel. 912 80 25 16.",
+    h1="Fontanería, electricidad y aire acondicionado 24 h en Madrid",
+    hero_lead=c_home.HERO_LEAD, hero_extra=c_home.hero_extra(c), body=c_home.body(c), crumbs=[("Inicio", "")], wa=wa_home,
+    schema_extra=[faq_schema(c_home.FAQ)]), "1.0")
+
+# ====================== OFICIOS (paraguas) ======================
+from c_oficios import OFICIOS
+for of, d in OFICIOS.items():
+    c = Ctx(f"{of}/")
+    crumbs = [("Inicio", ""), (d["h1"].split(":")[0], c.path)]
+    body = [seccion("servicios", "Servicios incluidos",
+        f"Estos son los servicios de este oficio que hacemos en Madrid y la Comunidad de Madrid. Cada uno tiene su página con averías habituales, cómo trabajamos, precios orientativos y preguntas frecuentes. Si no sabes cuál es el tuyo, llámanos y te lo decimos en un minuto.",
+        tarjetas_servicios(c, [x for x, _ in d["servicios"]], dict(d["servicios"])))]
+    if d.get("extra"):
+        body.append(seccion("tambien", "También hacemos",
+            "Además de las urgencias y los boletines, hacemos trabajos programados de electricidad para viviendas, comunidades, oficinas y locales. Te damos presupuesto cerrado por partidas tras visitar la instalación, y planificamos el trabajo para que estés sin luz el menor tiempo posible.",
+            "".join(f"<h3>{t}</h3><p>{x}</p>" for t, x in d["extra"])))
+    body.append(seccion("tecnico", d["tecnico"][0], d["tecnico"][1], ""))
+    body.append(seccion("zonas", "Dónde damos el servicio",
+        "Trabajamos en Madrid capital y en toda la Comunidad de Madrid desde nuestra base en Santa Eugenia. En el sureste llegamos en unos 30 minutos a las urgencias; en el resto te damos la hora exacta al llamar. Estas son las zonas donde más trabajamos.",
+        lista_zonas(c)))
+    body.append(faqs_html(d["faqs"], "Preguntas frecuentes",
+        "Respuestas cortas a las dudas que más nos plantean sobre este oficio. Si la tuya no aparece, llámanos al 912 80 25 16 a cualquier hora y te respondemos al momento, sin compromiso."))
+    body.append(cta(c, d["wa"]))
+    emit(c, page(c, title=d["title"], desc=d["desc"], h1=d["h1"], crumbs=crumbs, wa=d["wa"], hero_lead=d["lead"],
+        hero_extra=confianza() + botones(d["wa"]), body="\n".join(body),
+        schema_extra=[service_schema(d["h1"], c.path, d["lead"]), faq_schema(d["faqs"])]), "0.9")
 
 # ====================== PRECIOS ======================
 c = Ctx("precios/")
@@ -255,10 +251,11 @@ intro = seccion("como-calculamos", "Cómo calculamos el precio",
     "El precio de cada trabajo se compone de la salida o desplazamiento, la mano de obra según el tiempo y el material. A eso se suma un recargo cuando el aviso es de noche, en fin de semana o en festivo. Te damos siempre el precio cerrado tras ver la avería y antes de empezar.",
     "<h3>Qué incluye</h3><ul class=\"lista-check\"><li>Desplazamiento a tu domicilio dentro de nuestras zonas.</li><li>Diagnóstico de la avería.</li><li>Mano de obra del trabajo acordado.</li><li>Pruebas de funcionamiento y limpieza de la zona.</li><li>Factura.</li></ul><h3>Qué encarece una urgencia nocturna</h3><ul><li>Horario: de [HORARIO NOCTURNO A CONFIRMAR], fines de semana y festivos.</li><li>Materiales que no llevamos en la furgoneta y hay que conseguir de urgencia.</li><li>Trabajos que exigen dos técnicos o maquinaria (bajantes, arquetas).</li><li>Accesos difíciles: patios, cubiertas, falsos techos.</li></ul>")
 body.insert(0, intro)
+body.append(seccion("garantia", "Garantía", f"Todos nuestros trabajos tienen garantía por escrito en mano de obra y material. Duración: [DATO REAL PENDIENTE]. Si algo falla por nuestro trabajo dentro de ese plazo, volvemos y lo arreglamos sin coste. La garantía del fabricante de los equipos se suma a la nuestra.", ""))
 body.append(faqs_html(faq_precios, "Preguntas sobre precios", "Estas son las dudas más comunes sobre cómo cobramos. Nuestra norma es simple: nunca empezamos un trabajo sin que sepas antes lo que vas a pagar y sin que des tu visto bueno. Si algo cambia durante la reparación, paramos y te lo decimos."))
 body.append(cta(c, "Hola, quiero un presupuesto"))
 emit(c, page(c, title="Precios de fontanero y electricista en Madrid 24 h", desc="Precios orientativos de fontanería, desatascos, electricidad, calefacción y aire en Madrid. Qué incluyen y qué encarece una urgencia nocturna.",
-    h1="Precios orientativos de fontanería, electricidad y climatización en Madrid", crumbs=crumbs,
+    h1="Precios y garantía: fontanería, electricidad y climatización en Madrid", crumbs=crumbs,
     hero_lead="Estos son nuestros rangos de precio orientativos por servicio. Son de referencia: el precio exacto depende de la avería, el material y la hora, y te lo damos cerrado antes de empezar. Las urgencias de noche, en fin de semana y en festivos tienen un recargo que te decimos al llamar.",
     body="\n".join(body), schema_extra=[faq_schema(faq_precios)], wa="Hola, quiero un presupuesto"), "0.8")
 
@@ -309,7 +306,7 @@ emit(c, page(c, title="Fontanero y electricista para comunidades y empresas", de
 c = Ctx("sobre-nosotros/")
 crumbs = [("Inicio", ""), ("Sobre nosotros", "sobre-nosotros/")]
 body = seccion("nombre", "Por qué nos llamamos Hartes Rohr",
-    "«Rohr» significa «tubería» en alemán. Elegimos el nombre porque la tubería es el centro de nuestro oficio. Sabemos que no es fácil de recordar ni de escribir, por eso siempre lo acompañamos de lo que hacemos: fontaneros y electricistas 24 h en Madrid. Si lo buscas, escribe «Hartes Rohr fontanero».",
+    "«Hartes Rohr» significa «tubería rígida» en alemán. Elegimos el nombre por lo que representa: rigor, solidez y trabajo bien hecho, como una buena instalación. Sabemos que no es fácil de recordar ni de escribir, por eso siempre lo acompañamos de lo que hacemos: fontaneros y electricistas 24 h en Madrid. Si lo buscas, escribe «Hartes Rohr fontanero».",
     "<p>[ORIGEN DE «HARTES» Y DEL NOMBRE A CONFIRMAR POR LA EMPRESA]</p>")
 body += seccion("quienes", "Quiénes somos",
     "Somos Hartes Rohr Servicios SL, una empresa de fontanería, electricidad, calefacción y aire acondicionado constituida en julio de 2024. Tenemos la base en la Avenida de Santa Eugenia, 52, en Villa de Vallecas, y trabajamos sobre todo en el sureste de Madrid, donde llegamos en unos 30 minutos a las urgencias.",
@@ -321,7 +318,7 @@ body += seccion("datos", "Datos de la empresa",
     "Estos son nuestros datos oficiales. Los usamos igual en la web, en Google y en las facturas, para que puedas comprobar quiénes somos. Si necesitas cualquier documento para tu comunidad, tu empresa o tu seguro, pídenoslo por correo y te lo enviamos.",
     f"<dl class=\"datos\"><dt>Nombre comercial</dt><dd>Hartes Rohr</dd><dt>Razón social</dt><dd>Hartes Rohr Servicios SL</dd><dt>CIF</dt><dd>B19923119</dd><dt>Constitución</dt><dd>Julio de 2024</dd><dt>Dirección</dt><dd>Avda. de Santa Eugenia, 52, 28031 Madrid (Villa de Vallecas)</dd><dt>Teléfono</dt><dd><a href=\"{TEL1_HREF}\" data-evento=\"llamada\">{TEL1}</a></dd><dt>Móvil y WhatsApp</dt><dd>{TEL2}</dd><dt>Email</dt><dd><a href=\"mailto:{EMAIL}\">{EMAIL}</a></dd><dt>Horario</dt><dd>24 horas, 365 días</dd><dt>Google</dt><dd><a href=\"{GMB}\" target=\"_blank\" rel=\"noopener\">{RATING_HTML}</a></dd><dt>Certificaciones</dt><dd>[CERTIFICADO A CONFIRMAR: instalador electricista, gas, gases fluorados]</dd></dl>")
 body += cta(c, wa_home)
-emit(c, page(c, title="Sobre Hartes Rohr: fontaneros de Santa Eugenia 24 h", desc="Quiénes somos: Hartes Rohr Servicios SL, fontaneros y electricistas 24 h con base en Santa Eugenia (Madrid). Qué significa Rohr y cómo trabajamos.",
+emit(c, page(c, title="Sobre Hartes Rohr: fontaneros de Santa Eugenia 24 h", desc="Quiénes somos: Hartes Rohr Servicios SL, fontaneros y electricistas 24 h con base en Santa Eugenia (Madrid). Qué significa Hartes Rohr.",
     h1="Sobre Hartes Rohr", crumbs=crumbs,
     hero_lead="Hartes Rohr es una empresa de fontaneros y electricistas con base en Santa Eugenia, Villa de Vallecas. Nació en julio de 2024 y atiende urgencias de fontanería, electricidad, calefacción y aire acondicionado las 24 horas en Madrid, con llegada en unos 30 minutos al sureste de la ciudad.",
     body=body, wa=wa_home), "0.6")
@@ -468,13 +465,14 @@ def llms(full=False):
          "- Dirección: Avda. de Santa Eugenia, 52, 28031 Madrid (Villa de Vallecas)", "- Teléfono principal: 912 80 25 16 (+34 912 80 25 16)", "- Móvil y WhatsApp: 679 18 56 33 (+34 679 18 56 33)",
          f"- Email: {EMAIL}", "- Horario: 24 horas, 365 días", "- Llegada: unos 30 minutos a urgencias en el sureste de Madrid",
          "- Valoración en Google: 4,6 sobre 5 con 81 reseñas (dato a 17/12/2026)", f"- Ficha de Google: {GMB}",
-         "- Nombre: «Rohr» significa «tubería» en alemán.", "",
+         "- Nombre: «Hartes Rohr» significa «tubería rígida» en alemán.", "",
          "## Servicios"]
     for s in SERV_ORDEN:
         L.append(f"- [{SERV_NOMBRE[s]}]({SITE}servicios/{s}/): {re.sub('<[^>]+>', '', SERVICIOS[s]['lead'])}")
     L += ["", "## Zonas (tiempo de llegada aproximado desde Santa Eugenia)"]
     for z in ZONAS_ORDEN:
         L.append(f"- [{ZONAS[z]['nombre']}]({SITE}zonas/{z}/): {ZONAS[z]['minutos']} minutos")
+    L += ["", "## Oficios"] + [f"- [{OFICIOS[o]['h1']}]({SITE}{o}/)" for o in OFICIOS]
     L += ["", "## Páginas útiles", f"- [Precios orientativos]({SITE}precios/)", f"- [Opiniones]({SITE}opiniones/)", f"- [Comunidades y empresas]({SITE}comunidades-y-empresas/)",
           f"- [Sobre nosotros]({SITE}sobre-nosotros/)", f"- [Contacto]({SITE}contacto/)", "", "## Guías"]
     for g in GUIAS:
