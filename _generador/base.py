@@ -81,8 +81,8 @@ def header(c):
 <div class="contenedor cabecera__fila">
 <a class="logo" href="{L("")}"><img src="{L("favicon.svg")}" width="40" height="40" alt=""><span class="logo__texto"><strong>Hartes Rohr</strong><small>{COLETILLA}</small></span></a>
 <a class="cabecera__tel" href="{TEL1_HREF}" data-evento="llamada">{ICON_TEL}<span><span class="oculto">Llamar 24 horas al </span>{TEL1}</span></a>
-<input type="checkbox" id="menu-abrir" class="menu__check">
-<label for="menu-abrir" class="menu__boton" aria-label="Abrir o cerrar el menú"><span class="menu__icono"></span></label>
+<input type="checkbox" id="menu-abrir" class="menu__check" role="switch">
+<label for="menu-abrir" class="menu__boton"><span class="menu__icono" aria-hidden="true"></span><span class="menu__texto">Menú</span></label>
 <nav class="menu" aria-label="Menú principal"><ul>{lis}</ul></nav>
 </div>
 </header>'''
@@ -207,7 +207,7 @@ def confianza():
 
 
 def botones(wa):
-    return f'<div class="botones">{btn_llamar("btn btn-llamar btn-grande", "Llamar 24 h: " + TEL1)}{btn_wa(wa, "btn btn-wa btn-grande", "Escribir por WhatsApp")}</div>'
+    return f'<div class="botones">{btn_llamar("btn btn-llamar btn-grande", "Llamar 24 h · " + TEL1)}{btn_wa(wa, "btn btn-wa btn-grande", "Escribir por WhatsApp")}</div>'
 
 
 def cta(c, wa, titulo="¿Tienes una avería ahora mismo?", texto=None):
@@ -222,10 +222,18 @@ def cta(c, wa, titulo="¿Tienes una avería ahora mismo?", texto=None):
 </section>'''
 
 
+_N = [0]
+
+
+def _variante(clase):
+    _N[0] += 1
+    return clase + (" seccion--tinte" if _N[0] % 2 == 0 else "")
+
+
 def faqs_html(faqs, titulo="Preguntas frecuentes", intro=None, hid="faq"):
     items = "".join(f'<details class="faq"><summary>{q}</summary><div class="faq__resp"><p>{a}</p></div></details>' for q, a in faqs)
     intro_html = f'<p class="respuesta">{intro}</p>' if intro else ""
-    return f'<section class="seccion" aria-labelledby="{hid}"><div class="contenedor estrecho"><h2 id="{hid}">{titulo}</h2>{intro_html}{items}</div></section>'
+    return f'<section class="{_variante("seccion seccion--faq")}" aria-labelledby="{hid}"><div class="contenedor estrecho"><div class="seccion__cabeza"><h2 id="{hid}">{titulo}</h2>{intro_html}</div><div class="seccion__cuerpo faqs">{items}</div></div></section>'
 
 
 def foto(texto, alt):
@@ -249,7 +257,7 @@ def tarjetas_servicios(c, slugs=None, textos=None):
     for s in slugs:
         t = (textos or {}).get(s, "")
         p = f"<p>{t}</p>" if t else ""
-        out.append(f'<li class="tarjeta"><h3><a href="{c.L("servicios/" + s + "/")}">{SERV_NOMBRE[s]}</a></h3>{p}</li>')
+        out.append(f'<li class="tarjeta"><h3><a href="{c.L("servicios/" + s + "/")}">{SERV_NOMBRE[s]}</a></h3>{p}<span class="tarjeta__flecha" aria-hidden="true">→</span></li>')
     return f'<ul class="tarjetas">{"".join(out)}</ul>'
 
 
@@ -259,8 +267,10 @@ def lista_zonas(c, slugs=None):
 
 
 def seccion(hid, titulo, respuesta, cuerpo="", clase="seccion"):
+    clase = _variante(clase)
     resp = f'<p class="respuesta">{respuesta}</p>' if respuesta else ""
-    return f'<section class="{clase}" aria-labelledby="{hid}"><div class="contenedor estrecho"><h2 id="{hid}">{titulo}</h2>{resp}{cuerpo}</div></section>'
+    cuerpo_html = f'<div class="seccion__cuerpo">{cuerpo}</div>' if cuerpo else ""
+    return f'<section class="{clase}" aria-labelledby="{hid}"><div class="contenedor estrecho"><div class="seccion__cabeza"><h2 id="{hid}">{titulo}</h2>{resp}</div>{cuerpo_html}</div></section>'
 
 
 # ---------------- Página ----------------
@@ -281,6 +291,7 @@ def page(c, *, title, desc, h1, body, crumbs=None, schema_extra=None, wa="Hola, 
     L = c.L
     migas = breadcrumbs_html(c, crumbs) if crumbs and len(crumbs) > 1 else ""
     lead = f'<p class="hero__lead respuesta">{hero_lead}</p>' if hero_lead else ""
+    _N[0] = 0
     doc = f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -292,7 +303,8 @@ def page(c, *, title, desc, h1, body, crumbs=None, schema_extra=None, wa="Hola, 
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{L("favicon.svg")}" type="image/svg+xml">
 <link rel="manifest" href="{L("site.webmanifest")}">
-<meta name="theme-color" content="#0b2545">
+<meta name="theme-color" content="#f5f1eb">
+<link rel="preload" href="{L("fonts/fraunces-latin.woff2")}" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Hartes Rohr">

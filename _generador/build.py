@@ -84,30 +84,30 @@ def mapa_svg(destacada=None):
     bx, by = xy(*GEO)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">',
            f'<title id="t">Mapa esquemático de cobertura de Hartes Rohr{(" en " + ZONAS[destacada]["nombre"]) if destacada else ""} desde Santa Eugenia</title>',
-           f'<rect width="{W}" height="{H}" fill="#eef3f8"/>',
-           f'<circle cx="{bx}" cy="{by}" r="120" fill="#c2410c" fill-opacity=".07" stroke="#c2410c" stroke-opacity=".35" stroke-dasharray="6 6"/>',
-           f'<circle cx="{bx}" cy="{by}" r="260" fill="none" stroke="#0b2545" stroke-opacity=".25" stroke-dasharray="6 6"/>',
-           f'<text x="{bx + 6}" y="{by - 124}" font-size="13" fill="#7a2c08" font-family="system-ui,sans-serif">~15 min</text>',
-           f'<text x="{bx + 6}" y="{by - 264}" font-size="13" fill="#0b2545" font-family="system-ui,sans-serif">~30 min</text>']
+           f'<rect width="{W}" height="{H}" fill="#ebe4d9"/>',
+           f'<circle cx="{bx}" cy="{by}" r="120" fill="#a8442a" fill-opacity=".07" stroke="#a8442a" stroke-opacity=".35" stroke-dasharray="6 6"/>',
+           f'<circle cx="{bx}" cy="{by}" r="260" fill="none" stroke="#1e1c19" stroke-opacity=".25" stroke-dasharray="6 6"/>',
+           f'<text x="{bx + 6}" y="{by - 124}" font-size="20" fill="#7c311f" font-family="system-ui,sans-serif">~15 min</text>',
+           f'<text x="{bx + 6}" y="{by - 264}" font-size="20" fill="#1e1c19" font-family="system-ui,sans-serif">~30 min</text>']
     # Madrid centro como referencia
     mx, my = xy(40.4168, -3.7038)
-    out.append(f'<circle cx="{mx}" cy="{my}" r="5" fill="#475569"/><text x="{mx + 8}" y="{my + 4}" font-size="13" fill="#334155" font-family="system-ui,sans-serif">Centro de Madrid (Sol)</text>')
+    out.append(f'<circle cx="{mx}" cy="{my}" r="5" fill="#5a544c"/><text x="{mx + 8}" y="{my + 4}" font-size="20" fill="#3d3833" font-family="system-ui,sans-serif">Centro de Madrid (Sol)</text>')
     for z in ZONAS_ORDEN:
         lat, lon = ZONAS[z]["geo"]
         x, y = xy(lat, lon)
         on = (z == destacada)
         if on:
-            out.append(f'<line x1="{bx}" y1="{by}" x2="{x}" y2="{y}" stroke="#c2410c" stroke-width="3" stroke-dasharray="8 5"/>')
+            out.append(f'<line x1="{bx}" y1="{by}" x2="{x}" y2="{y}" stroke="#a8442a" stroke-width="3" stroke-dasharray="8 5"/>')
         r = 9 if on else 6
-        fill = "#c2410c" if on else "#0b2545"
+        fill = "#a8442a" if on else "#1e1c19"
         out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}"/>')
         dy = -10 if z in ("valdebernardo", "vicalvaro", "coslada") else 18
         anchor = "end" if z in ("valdebernardo", "puente-de-vallecas") else "start"
         dx = -10 if anchor == "end" else 10
         if z == "santa-eugenia":
             continue
-        out.append(f'<text x="{x + dx}" y="{y + dy}" font-size="{15 if on else 13}" font-weight="{700 if on else 400}" text-anchor="{anchor}" fill="#0b2545" font-family="system-ui,sans-serif">{ZONAS[z]["nombre"]}</text>')
-    out.append(f'<circle cx="{bx}" cy="{by}" r="11" fill="#c2410c" stroke="#fff" stroke-width="3"/><text x="{bx + 14}" y="{by + 26}" font-size="14" font-weight="700" fill="#7a2c08" font-family="system-ui,sans-serif">Base: Santa Eugenia</text>')
+        out.append(f'<text x="{x + dx}" y="{y + dy}" font-size="{24 if on else 19}" font-weight="{700 if on else 400}" text-anchor="{anchor}" fill="#1e1c19" font-family="system-ui,sans-serif">{ZONAS[z]["nombre"]}</text>')
+    out.append(f'<circle cx="{bx}" cy="{by}" r="11" fill="#a8442a" stroke="#fff" stroke-width="3"/><text x="{bx + 14}" y="{by + 26}" font-size="21" font-weight="700" fill="#7c311f" font-family="system-ui,sans-serif">Base: Santa Eugenia</text>')
     out.append('</svg>')
     return "\n".join(out)
 
