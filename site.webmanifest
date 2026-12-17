@@ -1,0 +1,10 @@
+{
+  "name": "Hartes Rohr · Fontaneros y electricistas 24 h en Madrid",
+  "short_name": "Hartes Rohr",
+  "lang": "es",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0b2545",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
