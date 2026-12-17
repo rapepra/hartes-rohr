@@ -48,7 +48,7 @@ for slug in SERV_ORDEN:
         f"Estos son los trabajos de {nl} que más nos piden en Madrid. La mayoría los resolvemos en la primera visita, porque el técnico sale con el material habitual en la furgoneta. Si hace falta una pieza concreta, te lo decimos y acordamos la vuelta lo antes posible.",
         f'<ul class="lista-check">{averias}</ul>'))
     pasos = "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in s["pasos"])
-    body.append(seccion("como-trabajamos", "Cómo trabajamos",
+    body.append(seccion("como-trabajamos", "Precio antes de tocar nada",
         "Trabajamos siempre igual: escuchamos qué pasa, te decimos cuándo llegamos, revisamos y te damos el precio antes de tocar nada. Solo empezamos cuando tú das el visto bueno. Al terminar, probamos que todo funciona, limpiamos la zona y te entregamos factura del trabajo realizado.",
         f'<ol class="pasos">{pasos}</ol>'))
     for hid, h2, resp, cuerpo in s["secciones"]:
@@ -58,15 +58,15 @@ for slug in SERV_ORDEN:
     body.append(seccion("zonas", f"Dónde damos el servicio de {nl}",
         f"Damos el servicio de {nl} en todo Madrid, con base en Santa Eugenia (Villa de Vallecas). En el sureste llegamos en unos 30 minutos a las urgencias. Estas son las zonas donde más trabajamos; en cada una te contamos tiempos de llegada y las averías más típicas del barrio.",
         lista_zonas(c) + f'<p><a href="{c.L("zonas/")}">Ver mapa de cobertura</a>.</p>'))
-    body.append(seccion("casos", "Casos reales",
+    body.append(oculta(seccion("casos", "Casos reales",
         "Aquí mostramos trabajos reales de este servicio, con fotos del antes y el después y el barrio donde se hicieron. Solo publicamos casos de clientes que nos dan permiso. Si quieres ver más, en nuestra ficha de Google hay fotos y opiniones de clientes verificados.",
-        '<div class="rejilla-2">' + foto(s["foto"][0] + " (antes)", s["foto"][1] + ", antes de la reparación") + foto(s["foto"][0] + " (después)", s["foto"][1] + ", después de la reparación") + '</div><p>[CASO REAL: barrio, avería, solución y tiempo empleado]</p>'))
+        '<div class="rejilla-2">' + foto(s["foto"][0] + " (antes)", s["foto"][1] + ", antes de la reparación") + foto(s["foto"][0] + " (después)", s["foto"][1] + ", después de la reparación") + '</div><p>[CASO REAL: barrio, avería, solución y tiempo empleado]</p>'), "Casos reales del servicio"))
     body.append(faqs_html(s["faqs"], f"Preguntas frecuentes sobre {nl}",
         f"Estas son las dudas que más nos plantean los clientes antes de pedir un servicio de {nl}. Si tu pregunta no está aquí, llámanos al {TEL1} o escríbenos por WhatsApp y te respondemos al momento, a cualquier hora del día."))
     rel = s["relacionados"]
     guia = GUIA_DE_SERV.get(slug)
     extra_guia = f'<p>Te puede servir esta guía: <a href="{c.L("guias/" + guia + "/")}">{GUIA_NOMBRE[guia]}</a>.</p>' if guia else ""
-    body.append(seccion("relacionados", "Servicios relacionados",
+    body.append(seccion("relacionados", "Si la avería no viene sola",
         "Muchas averías no vienen solas: una fuga puede afectar a la instalación eléctrica y un aire acondicionado nuevo puede pedir una línea propia. Como hacemos fontanería, electricidad, calefacción y climatización, resolvemos todo en la misma visita y con un único interlocutor.",
         tarjetas_servicios(c, rel) + extra_guia))
     body.append(cta(c, s["wa"]))
@@ -214,17 +214,17 @@ faq_home = [("¿Atendéis urgencias las 24 horas?", "Sí. Atendemos urgencias de
             ("¿Trabajáis para comunidades de vecinos y empresas?", "Sí. Atendemos averías en zonas comunes, bajantes, garajes y locales, y ofrecemos mantenimiento para administradores de fincas, comercios y oficinas."),
             ("¿Dónde estáis?", "En la Avenida de Santa Eugenia, 52, 28031 Madrid, en el distrito de Villa de Vallecas.")]
 body = []
-body.append(seccion("servicios", "Qué hacemos",
+body.append(seccion("servicios", "Fugas, apagones, radiadores fríos o un split que gotea",
     "Somos fontaneros y electricistas, y además trabajamos calefacción y aire acondicionado. Eso significa que una misma empresa resuelve una fuga, un apagón, un radiador frío o un split que gotea. Atendemos urgencias 24 horas y también trabajos programados, como instalaciones, boletines eléctricos y reformas de baño y cocina.",
     tarjetas_servicios(c, SERV_ORDEN, cortos_home)))
-body.append(seccion("zonas", "Dónde trabajamos",
+body.append(seccion("zonas", "Sureste de Madrid: llegamos en unos 30 minutos",
     "Estamos en Santa Eugenia, en Villa de Vallecas, y trabajamos sobre todo en el sureste de Madrid: los dos distritos de Vallecas, Moratalaz, Vicálvaro y Valdebernardo, y los municipios de Rivas-Vaciamadrid, Coslada, San Fernando de Henares, Arganda del Rey y Getafe. A la mayoría llegamos en menos de 30 minutos.",
     lista_zonas(c) + f'<figure class="mapa"><img src="{c.L("img/mapa-cobertura.svg")}" width="760" height="440" alt="Mapa esquemático de la zona de cobertura de Hartes Rohr en el sureste de Madrid" loading="lazy" decoding="async"></figure>'))
 pasos_home = [("Llamas o escribes", "Nos cuentas qué pasa. Si puedes, mándanos una foto por WhatsApp."),
               ("Te damos hora", "Te decimos cuándo llegamos: en el sureste, unos 30 minutos en urgencias."),
               ("Precio antes de empezar", "Revisamos la avería y te damos el precio. Tú decides."),
               ("Lo dejamos funcionando", "Reparamos, probamos, limpiamos y te damos factura.")]
-body.append(seccion("como-trabajamos", "Cómo trabajamos",
+body.append(seccion("como-trabajamos", "Precio antes de tocar nada",
     "Nuestro método es sencillo: respondemos rápido, te decimos cuándo llegamos, te damos el precio antes de tocar nada y no empezamos sin tu permiso. Al acabar probamos que todo funciona y dejamos la zona limpia. Es lo que más repiten nuestros clientes en las reseñas de Google.",
     '<ol class="pasos">' + "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in pasos_home) + "</ol>"))
 body.append(seccion("resenas", "Reseñas verificadas de Google",
@@ -269,8 +269,8 @@ body = seccion("google", "Reseñas verificadas de Google",
     f"Nuestra valoración en Google es de {RATING_HTML}. Aquí mostramos una selección copiada tal cual de nuestra ficha. No escribimos, pagamos ni filtramos opiniones. En la ficha de Google puedes leerlas todas, incluidas las críticas, y ver cómo respondemos a cada una.",
     resenas(6))
 casos = "".join(f'<article class="caso"><h3>[CASO REAL {i}: título, barrio y servicio]</h3><div class="rejilla-2">{foto(f"caso {i} antes", f"Caso real {i}, antes del trabajo")}{foto(f"caso {i} después", f"Caso real {i}, después del trabajo")}</div><p>[CASO REAL {i}: qué pasaba, qué hicimos y cuánto se tardó]</p></article>' for i in (1, 2, 3))
-body += seccion("casos", "Casos reales: antes y después",
-    "Estos son trabajos reales con fotos del antes y el después, publicados con permiso del cliente. En cada caso contamos qué le pasaba, en qué barrio, qué hicimos y cuánto tardamos. Es la mejor forma de que veas cómo trabajamos antes de llamarnos.", casos)
+body += oculta(seccion("casos", "Casos reales: antes y después",
+    "Estos son trabajos reales con fotos del antes y el después, publicados con permiso del cliente. En cada caso contamos qué le pasaba, en qué barrio, qué hicimos y cuánto tardamos. Es la mejor forma de que veas cómo trabajamos antes de llamarnos.", casos), "Casos reales con fotos")
 body += seccion("deja-resena", "¿Ya has trabajado con nosotros?",
     "Si te hemos hecho un trabajo, nos ayuda mucho que dejes tu opinión en Google, sea buena o mala. Leemos todas y respondemos a cada una. Las críticas nos sirven para mejorar, y las buenas ayudan a que otros vecinos nos encuentren cuando tienen una urgencia.",
     f'<p><a class="btn btn-claro" href="{GMB}" target="_blank" rel="noopener">Dejar una reseña en Google</a> <!-- URL DE RESEÑA A CONFIRMAR --></p>')
@@ -314,7 +314,7 @@ body = seccion("nombre", "Por qué nos llamamos Hartes Rohr",
 body += seccion("quienes", "Quiénes somos",
     "Somos Hartes Rohr Servicios SL, una empresa de fontanería, electricidad, calefacción y aire acondicionado constituida en julio de 2024. Tenemos la base en la Avenida de Santa Eugenia, 52, en Villa de Vallecas, y trabajamos sobre todo en el sureste de Madrid, donde llegamos en unos 30 minutos a las urgencias.",
     "<p>[EQUIPO: nombres, oficios y fotos reales del equipo A CONFIRMAR]</p>" + foto("equipo de Hartes Rohr junto a la furgoneta", "Equipo de Hartes Rohr en Santa Eugenia"))
-body += seccion("como", "Cómo trabajamos",
+body += seccion("como", "Llegar rápido, explicar y dejarlo limpio",
     "Respondemos a cualquier hora, te decimos cuándo llegamos y te damos el precio antes de tocar nada. Explicamos qué hacemos y por qué, dejamos la zona limpia y entregamos factura. Es lo que más repiten nuestros clientes en Google: llegamos rápido, trabajamos limpio y el precio es razonable.",
     "")
 body += seccion("datos", "Datos de la empresa",

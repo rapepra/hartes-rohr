@@ -230,6 +230,12 @@ def _variante(clase):
     return clase + (" seccion--tinte" if _N[0] % 2 == 0 else "")
 
 
+def oculta(seccion_html, motivo):
+    """Oculta una sección cuyo contenido aún no es real, sin romper la alternancia de fondos."""
+    _N[0] -= 1
+    return f"<!-- [DATO REAL PENDIENTE] {motivo}: rellenar y quitar «hidden». -->\n" + seccion_html.replace("<section ", "<section hidden ", 1)
+
+
 def faqs_html(faqs, titulo="Preguntas frecuentes", intro=None, hid="faq"):
     items = "".join(f'<details class="faq"><summary>{q}</summary><div class="faq__resp"><p>{a}</p></div></details>' for q, a in faqs)
     intro_html = f'<p class="respuesta">{intro}</p>' if intro else ""
@@ -237,7 +243,8 @@ def faqs_html(faqs, titulo="Preguntas frecuentes", intro=None, hid="faq"):
 
 
 def foto(texto, alt):
-    return f'''<figure class="foto-pendiente">
+    return f'''<!-- [DATO REAL PENDIENTE] Foto oculta: sustituir por la imagen real y quitar «hidden». -->
+<figure class="foto-pendiente" hidden>
 <div class="foto-pendiente__caja" role="img" aria-label="{esc(alt)}">[FOTO REAL: {esc(texto)}]</div>
 <!-- Sustituir por (RUTA = ../ o ../../ según la carpeta): <picture><source srcset="RUTA/img/NOMBRE.avif" type="image/avif"><img src="RUTA/img/NOMBRE.webp" width="800" height="600" alt="{esc(alt)}" loading="lazy" decoding="async"></picture> -->
 <figcaption>{esc(alt)}</figcaption>
@@ -248,7 +255,7 @@ def resenas(n=6, zona=None):
     cards = "".join(f'''<article class="resena">
 <p class="resena__marcador">[RESEÑA REAL DE GOOGLE: nombre, estrellas, texto, fecha{(" — cliente de " + zona) if zona else ""}]</p>
 </article>''' for _ in range(n))
-    return f'<div class="resenas">{cards}</div><p class="resenas__fuente">Reseñas verificadas de Google. <a href="{GMB}" target="_blank" rel="noopener">Ver todas en la ficha de Google</a> ({RATING_HTML}). <!-- URL DE LA FICHA A CONFIRMAR --></p>'
+    return f'<!-- [DATO REAL PENDIENTE] Reseñas ocultas: pegar las reseñas reales y quitar «hidden». -->\n<div class="resenas" hidden>{cards}</div><p class="resenas__fuente">Reseñas verificadas de Google. <a href="{GMB}" target="_blank" rel="noopener">Ver todas en la ficha de Google</a> ({RATING_HTML}). <!-- URL DE LA FICHA A CONFIRMAR --></p>'
 
 
 def tarjetas_servicios(c, slugs=None, textos=None):
@@ -335,6 +342,8 @@ def page(c, *, title, desc, h1, body, crumbs=None, schema_extra=None, wa="Hola, 
 {lead}
 {hero_extra}
 </div>
+<!-- [DATO REAL PENDIENTE] Foto a sangre del hero. Cuando haya foto real, pegar aquí:
+<figure class="hero__foto"><picture><source srcset="RUTA/img/hero.avif" type="image/avif"><img src="RUTA/img/hero.webp" width="1600" height="900" alt="Descripción real de la foto" fetchpriority="high" decoding="async"></picture></figure> -->
 </section>
 {body}
 </main>

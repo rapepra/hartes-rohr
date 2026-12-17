@@ -3,6 +3,10 @@
 Marcadores que hay que sustituir por datos reales antes de publicar (o justo después).
 Generado el 17/12/2026 recorriendo todos los HTML. Cuando cambies un dato, búscalo en todo el proyecto: se repite en varias páginas.
 
+## Bloques ocultos hasta tener datos reales
+
+Las reseñas, las fotos (FOTO REAL), los casos reales y la foto a sangre del hero están en el HTML pero con el atributo `hidden`, para que no se vean marcadores en la web publicada. Cada bloque va precedido de un comentario `<!-- [DATO REAL PENDIENTE] ... -->`. Al rellenarlo, quita `hidden`. Las secciones «Casos reales» de los servicios y de /opiniones/ están ocultas enteras.
+
 ## Datos generales (afectan a todo el sitio)
 
 - **Ficha de Google**: sustituir el enlace provisional de búsqueda (`https://www.google.com/maps/search/?api=1&query=Hartes+Rohr...`) por la URL real de la ficha en todos los HTML, en el JSON-LD (`sameAs`) y en `llms.txt` / `llms-full.txt`. Marcado con `<!-- URL DE LA FICHA A CONFIRMAR -->`.
