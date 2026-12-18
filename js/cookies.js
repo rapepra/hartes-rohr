@@ -1,3 +1,4 @@
+/*! © 2026 Presupuesta Estudios para HARTES ROHR SERVICIOS SL. Todos los derechos reservados. Ref. PE-HR-2026-90dd8976 */
 /* Aviso de cookies sin librerías. La analítica solo se carga si se acepta. */
 (function(d,w){var K="hr-cookies",b=d.getElementById("aviso-cookies"),c=null;
 try{c=localStorage.getItem(K)}catch(e){}

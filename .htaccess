@@ -43,3 +43,9 @@ Header set X-Frame-Options "SAMEORIGIN"
 Require all denied
 </FilesMatch>
 </IfModule>
+
+# VISTA-PREVIA-INICIO (se quita solo al poner PREVIEW = False)
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow, noarchive, noai, noimageai"
+</IfModule>
+# VISTA-PREVIA-FIN

@@ -4,6 +4,13 @@ import json, os, html
 from urllib.parse import quote
 
 SITE = "https://hartesrohr.com/"
+
+# ---- MODO VISTA PREVIA (fase de venta) ----
+# True: nadie indexa ni entrena con la web (robots, meta y cabeceras bloquean buscadores e IA).
+# Al publicar la web definitiva para el cliente: poner False y regenerar (python3 _generador/build.py .).
+PREVIEW = True
+FIRMA = "PE-HR-2026-90dd8976"  # huella de autoría: aparece en HTML, CSS y JS para demostrar el origen si se copia
+AUTORIA = f"© 2026 Presupuesta Estudios para HARTES ROHR SERVICIOS SL. Diseño, textos y código protegidos. Todos los derechos reservados. Ref. {FIRMA}"
 LASTMOD = "2026-12-17"
 TEL1, TEL1_HREF = "912 80 25 16", "tel:+34912802516"
 TEL2, TEL2_HREF = "679 18 56 33", "tel:+34679185633"
@@ -295,6 +302,8 @@ def page(c, *, title, desc, h1, body, crumbs=None, schema_extra=None, wa="Hola, 
     graph += (schema_extra or [])
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
     robots = '<meta name="robots" content="noindex, follow">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'
+    if PREVIEW:
+        robots = '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">\n<meta name="tdm-reservation" content="1">'
     L = c.L
     migas = breadcrumbs_html(c, crumbs) if crumbs and len(crumbs) > 1 else ""
     lead = f'<p class="hero__lead respuesta">{hero_lead}</p>' if hero_lead else ""
@@ -303,6 +312,9 @@ def page(c, *, title, desc, h1, body, crumbs=None, schema_extra=None, wa="Hola, 
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<!-- {AUTORIA} -->
+<meta name="author" content="Presupuesta Estudios">
+<meta name="copyright" content="{AUTORIA}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">

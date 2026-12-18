@@ -2,6 +2,7 @@
 import os, sys, re, shutil
 sys.path.insert(0, os.path.dirname(__file__))
 from base import *
+from base import PREVIEW, AUTORIA, FIRMA
 from c_servicios import SERVICIOS, P
 from c_zonas import ZONAS
 from c_guias import GUIAS
@@ -450,6 +451,43 @@ doc = page(c, title="Página no encontrada | Hartes Rohr", desc="Esta página no
     hero_extra=botones(wa_home), body=body, noindex=True, wa=wa_home)
 with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
     f.write(doc)
+
+# ====================== ROBOTS Y CABECERAS (según PREVIEW) ======================
+if PREVIEW:
+    robots_txt = f"""# {AUTORIA}
+# VISTA PREVIA: prohibido indexar, copiar o usar este contenido para entrenar modelos de IA.
+User-agent: *
+Disallow: /
+"""
+    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "anthropic-ai", "PerplexityBot",
+            "Google-Extended", "CCBot", "Bytespider", "Applebot-Extended", "meta-externalagent", "Amazonbot", "cohere-ai", "Diffbot", "Omgilibot"]
+    robots_txt += "".join(f"\nUser-agent: {b}\nDisallow: /\n" for b in bots)
+    xrobots = "noindex, nofollow, noarchive, noai, noimageai"
+else:
+    robots_txt = f"""# {AUTORIA}
+# Se permite todo, incluidos los rastreadores de buscadores e inteligencia artificial.
+User-agent: *
+Allow: /
+Disallow: /contacto/gracias/
+""" + "".join(f"\nUser-agent: {b}\nAllow: /\n" for b in ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended"]) + "\nSitemap: https://hartesrohr.com/sitemap.xml\n"
+    xrobots = None
+open(os.path.join(OUT, "robots.txt"), "w").write(robots_txt)
+os.makedirs(os.path.join(OUT, ".well-known"), exist_ok=True)
+_tdm = os.path.join(OUT, ".well-known", "tdmrep.json")
+if PREVIEW:
+    open(_tdm, "w").write('[{"location": "/*", "tdm-reservation": 1}]\n')
+elif os.path.exists(_tdm):
+    os.remove(_tdm)
+h = open(os.path.join(OUT, "_headers")).read()
+h = re.sub(r"\n  X-Robots-Tag: [^\n]*(?=\n  X-Content)", "", h)
+if xrobots:
+    h = h.replace("/*\n", f"/*\n  X-Robots-Tag: {xrobots}\n", 1)
+open(os.path.join(OUT, "_headers"), "w").write(h)
+ht = open(os.path.join(OUT, ".htaccess")).read()
+ht = re.sub(r"\n# VISTA-PREVIA-INICIO.*?# VISTA-PREVIA-FIN", "", ht, flags=re.S)
+if xrobots:
+    ht += f'\n# VISTA-PREVIA-INICIO (se quita solo al poner PREVIEW = False)\n<IfModule mod_headers.c>\nHeader set X-Robots-Tag "{xrobots}"\n</IfModule>\n# VISTA-PREVIA-FIN'
+open(os.path.join(OUT, ".htaccess"), "w").write(ht)
 
 # ====================== SITEMAP ======================
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

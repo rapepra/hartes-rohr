@@ -1,3 +1,4 @@
+/*! © 2026 Presupuesta Estudios para HARTES ROHR SERVICIOS SL. Todos los derechos reservados. Ref. PE-HR-2026-90dd8976 */
 /* Hartes Rohr · asistente rápido de avería y relleno del formulario de contacto. Sin dependencias. */
 (function (d) {
   var A_MANO = {
