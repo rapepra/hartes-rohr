@@ -323,7 +323,7 @@ def page(c, *, title, desc, h1, body, crumbs=None, schema_extra=None, wa="Hola, 
 <link rel="icon" href="{L("favicon.svg")}" type="image/svg+xml">
 <link rel="manifest" href="{L("site.webmanifest")}">
 <meta name="theme-color" content="#f6f6f3">
-<link rel="preload" href="{L("fonts/space-grotesk-latin.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{L("fonts/schibsted-grotesk-800.woff2")}" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Hartes Rohr">
@@ -350,7 +350,7 @@ def page(c, *, title, desc, h1, body, crumbs=None, schema_extra=None, wa="Hola, 
 <main id="contenido">
 <section class="hero">
 <div class="contenedor">
-<h1>{h1}</h1>
+<h1>{h1.replace("24 h", "24&nbsp;h")}</h1>
 {lead}
 {hero_extra}
 </div>
